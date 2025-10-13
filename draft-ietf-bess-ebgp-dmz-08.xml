@@ -32,7 +32,7 @@
 
 
 
-<rfc category="info" docName="draft-ietf-bess-ebgp-dmz-08" ipr="trust200902" updates="">
+<rfc category="std" docName="draft-ietf-bess-ebgp-dmz-08" ipr="trust200902" updates="">
 
 
 
@@ -46,7 +46,7 @@ BGP link bandwidth extended community use cases
 
 <author fullname="Stephane Litkowski" initials="S."
 
-surname="Litkowski">
+surname="Litkowski" role="editor">
 
 <organization>Cisco</organization>
 
@@ -315,19 +315,19 @@ The example above shows that the BGP link bandwidth extended community may not b
                   +------------------------------------+
                  /                                      \
                                                          \
-   Exit1 --- (800Gbps) --                                 |
-                          \                               |
-                          PE1                                                      
-                         /                                
-   Exit2 --- (400Gbps) --                                           
+Exit1 --- (800Gbps) --                                    |
+                      \                                   |
+                        PE1                                                      
+                      /                                
+Exit2 --- (400Gbps) --                                           
 
                          Service Provider network        PE3 ---- 
 
-   Exit3 --- (200Gbps) --
-                          \  
-                          PE2                         
-                         /                                |
-   Exit4 --- (200Gbps) --                                 |
+Exit3 --- (200Gbps) --
+                      \  
+                       PE2                         
+                      /                                   |
+Exit4 --- (200Gbps) --                                    |
                                                          /
                \                                        /
                 +--------------------------------------+
@@ -361,7 +361,7 @@ The example above shows that the BGP link bandwidth extended community may not b
                      | AS1  |  | AS1  |           Tier 1
                      |      |  |      |
                      +------+  +------+
-                        |  |      |  |
+                      |  |      |  |
             +---------+  |      |  +----------+
             | +-------+--+------+--+-------+  |
             | |       |  |      |  |       |  |
@@ -371,14 +371,14 @@ The example above shows that the BGP link bandwidth extended community may not b
             |    |     |    |    |    |     |    |
             +----+     +----+    +----+     +----+
             /  |         | |          |         |
-           /  +---------+  |
+           /  +---------+  |          |         |
            / / |           |          |         |
       +-----+  |  +-----+  |          | +-----+ |
       | AS6 |  +--| AS4 |--+          +-| AS5 |-+    Tier 3
       +-----+     +-----+               +-----+
         | |        | | |                 | | |
 
-&lt;2 Servers&gt;  &lt;3 Servers&gt;  &lt;- 10 Servers -&gt;
+   &lt; 2 Servers &gt; &lt; 3 Servers &gt;       &lt; 10 Servers &gt;
 
       </artwork>
       </figure>
@@ -417,24 +417,22 @@ Tor3 will do equal cost sharing to both the spines which in turn will do the tra
                     +------+
                     | Tor3 |      Tier 3
                     +------+
-                        |
-               +- - - - -+- - - - +
+                     /   \
+               +----+     +-------+
                |                  |
-            +----+              +----+
-            |    |              |    |
-            |Spine1             |Spine2   Tier 2
-            |    |              |    |
-            +----+--+         +-+----+
+            +------+             +------+
+            |      |             |      |
+            |Spine1|             |Spine2|   Tier 2
+            |      |             |      |
+            +------+           +-+------+
               |      \       /     |
-                      - + - -
+              |       - + - -      |
               |      /       \     |
            +-----+- +          -+-----+
            |Tor1 |              |Tor2 |   Tier 3
            +-----+              +-----+
             | | |                | | |
-     &lt;- 3 Servers -&gt;     &lt;- 10 Servers -&gt;
-
-
+       &lt;- 3 Servers -&gt;     &lt;- 10 Servers -&gt;
 
       </artwork>
       </figure>
@@ -502,34 +500,33 @@ Depending on the mesh density and the total bandwidth available within the fabri
    <figure anchor="figure6" title="Data center external connectivity and internal failures">
    <artwork>
 
-              WAN
-        / /         \ \
-Failed X |           | |
-       | |           | |
- +-----------+  +-----------+
- |Agg routers|  |Agg routers|   |
- +-----------+  +-----------+   |
-       |  \        |  |         | WAN prefixes w/ BGP LB
-       | +-\------/   X Failed  |
-       | |   \_____   |         ↓
-     +---+          +---+
-     |T1s|      ___ |T1s|
-     +---+     /    +---+
-     /| | |   /     /||
-    | | | |  /    /  ||    
-    | | | \_____/_  /  \
-    | | \____ /  \|    \
-    |  \/     /\   |\    \
-    |  / |   /  \  |  \   \
-    | /  |  /    \ |    \  \
- +-----+-----+    +-----+------+
- | T2s | T2s |    | T2s |  T2s |
- +-----+-----+    +-----+------+
-   |      |          |     |
-    \    /            \   /
-    +-----+         +-----+
-    | T3s |         | T3s |
-    +-----+         +-----+      
+                     WAN
+        / /                    \ \
+Failed X |                     | |
+       | |                     | |
+ +-----------+              +-----------+
+ |Agg routers|              |Agg routers|   |
+ +-----------+              +-----------+   |
+       |  \                    |  |         | WAN prefixes w/ BGP LB
+       | +-\------------------/   X Failed  |
+       | |  \                     |         |
+       | |   \_________________   |         ↓
+   +-------+                   \+-------+
+   |  T1s  |                    |  T1s  |
+   +-------+                    +-------+
+       |   \ ____________________/ |
+       |   /\                      |
+       |  /  \___________________  |
+       | /                       \ |
+       |/                         \|
+ +-----+-----+               +-----+------+
+ | T2s | T2s |               | T2s |  T2s | each T2 connects to all T1s
+ +-----+-----+               +-----+------+
+   |      |                      |     |
+    \    /                       \    /
+    +-----+                     +-----+
+    | T3s |                     | T3s |
+    +-----+                     +-----+
 
 
    </artwork>
@@ -587,33 +584,6 @@ Failed X |           | |
    </t>
    </section>
 
-   <section anchor="weight-compute" title="Path weight computation">
-   <t>
-   To perform weighted load-balancing, a device, enabled for BGP multipath, needs to associate the contributing link bandwidth of each path to a weight value.
-   Link bandwidth values must be normalized to fit within the range of weight values supported by the implementation.
-   </t>
-   <t>
-   Considering two paths with a difference of link bandwidth being small compared to the absolute bandwidth value (e.g.: {path1, LB=1500}, {path2, LB=1600}), it may be desirable that an implementation should take care of keeping weighted load-balancing in such a case. Some rounding during normalization could have lead to ECMP, as an example:
-   <list style="symbols">
-   <t>Minimum path BW=1500</t>
-   <t>Weight(path1)=1500/1500=1</t>
-   <t>Weight(path2)=1600/1500=1.0667 (rounded to 1)</t>
-   </list>
-   </t>
-   <t>
-   Considering another case where a prefix has three paths with the following link bandwidth values:
-   <list style="symbols">
-   <t>{path1, LB=1500}</t>
-   <t>{path2, LB=1600}</t>
-   <t>{path3, LB=9000}</t>
-   </list>
-
-   TBD...
-
-   [NOTE: CASE OF USAGE OF HIGH NUMBER OF BUCKETS IS NOT CLEAR, IS THERE REALLY AN HW RESOURCE ISSUE ? Don't we consume one ECMP group and 3 members for this case irrespectively of number of buckets ? If we could exhaust HW resources, this becomes a security consideration to be mentioned.]
-   </t>
-   </section>
-
    <section anchor="bw-cumulation" title="Cumulating link bandwidth">
    <t>
    Cumulation of link bandwidth is the action of performing the sum of the bandwidth associated to each BGP path of a prefix (being part of multipath). 
@@ -639,7 +609,7 @@ Some of the use cases present earlier are applicable to many address families su
 </t>
 
 <t>
-In topologies and implementation where there is an option to advertise all multipaths eligible paths to eBGP peers (i.e. 'ecmp' form of additional-path advertisement is enabled), cumulated link bandwidth advertisement may not be required or may be redundant since the receiving BGP speaker receives the link bandwidth extended community values with all eligible paths, so the aggregate link bandwidth is effectively received by the downstream eBGP speaker and can be used in the local computation to affect the forwarding behaviour. This assumes the additional paths are advertised with next-hop self.
+In topologies and implementation where there is an option to advertise all multipaths eligible paths (<xref target="RFC7911"/>) to BGP peers (i.e. 'ecmp' form of additional-path advertisement is enabled), when next-hop is changed during advertisement of these multiple paths, cumulated link bandwidth advertisement may not be required or may be redundant since the receiving BGP speaker receives the link bandwidth extended community values with all eligible paths, so the aggregate link bandwidth is effectively received by the downstream BGP speaker and can be used in the local computation to affect the forwarding behaviour. This assumes the additional paths are advertised with next-hop self.
 [NOTE: is this statement true ? I'm not sure we should advertise multiple paths with same nexthop...]</t>
 
 <t>
@@ -685,7 +655,7 @@ title="Acknowledgements">
 
 <t>
 
-Viral Patel did substantial work on an implementation along with the first author. The authors would like to thank Acee Lindem, Jakob Heitz, Swadesh Agrawal for their help in reviewing the draft and valuable suggestions. The authors would like to thank Shyam Sethuram, Sameer Gulrajani, Nitin Kumar, Keyur Patel and Juan Alcaide for discussions related to the draft.
+Viral Patel did substantial work on an implementation along with the first author. The authors would like to thank Acee Lindem, Jakob Heitz, Swadesh Agrawal, Serge Krier for their help in reviewing the draft and valuable suggestions. The authors would like to thank Shyam Sethuram, Sameer Gulrajani, Nitin Kumar, Keyur Patel and Juan Alcaide for discussions related to the draft.
 
 </t>
 
@@ -712,8 +682,9 @@ Viral Patel did substantial work on an implementation along with the first autho
 
 <references title="Informative References">
 <?rfc include="http://xml.resource.org/public/rfc/bibxml/reference.RFC.4364.xml"?>
-<?rfc include="http://xml.resource.org/public/rfc/bibxml/reference.RFC.8277.xml"?>
 <?rfc include="http://xml.resource.org/public/rfc/bibxml/reference.RFC.7432.xml"?>
+<?rfc include="http://xml.resource.org/public/rfc/bibxml/reference.RFC.7911.xml"?>
+<?rfc include="http://xml.resource.org/public/rfc/bibxml/reference.RFC.8277.xml"?>
 </references>
 
 

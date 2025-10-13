@@ -2,10 +2,10 @@
 
 
 
-BESS WorkGroup                                              S. Litkowski
+BESS WorkGroup                                         S. Litkowski, Ed.
 Internet-Draft                                                     Cisco
-Intended status: Informational                              S R. Mohanty
-Expires: 12 April 2026                                           Zscaler
+Intended status: Standards Track                            S R. Mohanty
+Expires: 16 April 2026                                           Zscaler
                                                                A. Vayner
                                                                   Google
                                                               A. Gattani
@@ -15,7 +15,7 @@ Expires: 12 April 2026                                           Zscaler
                                                                   Nvidia
                                                                   R. Das
                                                    Juniper Networks Inc.
-                                                          9 October 2025
+                                                         13 October 2025
 
 
             BGP link bandwidth extended community use cases
@@ -46,14 +46,14 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 12 April 2026.
+   This Internet-Draft will expire on 16 April 2026.
 
 
 
 
 
 
-Litkowski, et al.         Expires 12 April 2026                 [Page 1]
+Litkowski, et al.         Expires 16 April 2026                 [Page 1]
 
 Internet-Draft        BGP Link bandwidth use cases          October 2025
 
@@ -84,15 +84,14 @@ Table of Contents
    4.  Mechanisms to adjust BGP link bandwidth and path weights  . .  10
      4.1.  Link bandwidth discovery  . . . . . . . . . . . . . . . .  10
      4.2.  Contributing link bandwidth computation . . . . . . . . .  11
-     4.3.  Path weight computation . . . . . . . . . . . . . . . . .  12
-     4.4.  Cumulating link bandwidth . . . . . . . . . . . . . . . .  13
-   5.  Operational Considerations  . . . . . . . . . . . . . . . . .  13
-   6.  Security Considerations . . . . . . . . . . . . . . . . . . .  14
-   7.  Acknowledgements  . . . . . . . . . . . . . . . . . . . . . .  14
-   8.  References  . . . . . . . . . . . . . . . . . . . . . . . . .  14
-     8.1.  Normative References  . . . . . . . . . . . . . . . . . .  14
-     8.2.  Informative References  . . . . . . . . . . . . . . . . .  15
-   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  15
+     4.3.  Cumulating link bandwidth . . . . . . . . . . . . . . . .  12
+   5.  Operational Considerations  . . . . . . . . . . . . . . . . .  12
+   6.  Security Considerations . . . . . . . . . . . . . . . . . . .  13
+   7.  Acknowledgements  . . . . . . . . . . . . . . . . . . . . . .  13
+   8.  References  . . . . . . . . . . . . . . . . . . . . . . . . .  13
+     8.1.  Normative References  . . . . . . . . . . . . . . . . . .  13
+     8.2.  Informative References  . . . . . . . . . . . . . . . . .  14
+   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  14
 
 1.  Introduction
 
@@ -109,7 +108,8 @@ Table of Contents
 
 
 
-Litkowski, et al.         Expires 12 April 2026                 [Page 2]
+
+Litkowski, et al.         Expires 16 April 2026                 [Page 2]
 
 Internet-Draft        BGP Link bandwidth use cases          October 2025
 
@@ -165,7 +165,7 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
 
 
 
-Litkowski, et al.         Expires 12 April 2026                 [Page 3]
+Litkowski, et al.         Expires 16 April 2026                 [Page 3]
 
 Internet-Draft        BGP Link bandwidth use cases          October 2025
 
@@ -221,7 +221,7 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
 
 
 
-Litkowski, et al.         Expires 12 April 2026                 [Page 4]
+Litkowski, et al.         Expires 16 April 2026                 [Page 4]
 
 Internet-Draft        BGP Link bandwidth use cases          October 2025
 
@@ -229,19 +229,19 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
                      +------------------------------------+
                     /                                      \
                                                             \
-      Exit1 --- (800Gbps) --                                 |
-                             \                               |
-                             PE1
-                            /
-      Exit2 --- (400Gbps) --
+   Exit1 --- (800Gbps) --                                    |
+                         \                                   |
+                           PE1
+                         /
+   Exit2 --- (400Gbps) --
 
                             Service Provider network        PE3 ----
 
-      Exit3 --- (200Gbps) --
-                             \
-                             PE2
-                            /                                |
-      Exit4 --- (200Gbps) --                                 |
+   Exit3 --- (200Gbps) --
+                         \
+                          PE2
+                         /                                   |
+   Exit4 --- (200Gbps) --                                    |
                                                             /
                   \                                        /
                    +--------------------------------------+
@@ -277,7 +277,7 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
 
 
 
-Litkowski, et al.         Expires 12 April 2026                 [Page 5]
+Litkowski, et al.         Expires 16 April 2026                 [Page 5]
 
 Internet-Draft        BGP Link bandwidth use cases          October 2025
 
@@ -287,7 +287,7 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
                         | AS1  |  | AS1  |           Tier 1
                         |      |  |      |
                         +------+  +------+
-                           |  |      |  |
+                         |  |      |  |
                +---------+  |      |  +----------+
                | +-------+--+------+--+-------+  |
                | |       |  |      |  |       |  |
@@ -297,14 +297,14 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
                |    |     |    |    |    |     |    |
                +----+     +----+    +----+     +----+
                /  |         | |          |         |
-              /  +---------+  |
+              /  +---------+  |          |         |
               / / |           |          |         |
          +-----+  |  +-----+  |          | +-----+ |
          | AS6 |  +--| AS4 |--+          +-| AS5 |-+    Tier 3
          +-----+     +-----+               +-----+
            | |        | | |                 | | |
 
-   <2 Servers>  <3 Servers>  <- 10 Servers ->
+      < 2 Servers > < 3 Servers >       < 10 Servers >
 
 
      Figure 3: Clos topology with unequal number of servers per cluster
@@ -333,7 +333,7 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
 
 
 
-Litkowski, et al.         Expires 12 April 2026                 [Page 6]
+Litkowski, et al.         Expires 16 April 2026                 [Page 6]
 
 Internet-Draft        BGP Link bandwidth use cases          October 2025
 
@@ -365,31 +365,31 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
                        +------+
                        | Tor3 |      Tier 3
                        +------+
-                           |
-                  +- - - - -+- - - - +
+                        /   \
+                  +----+     +-------+
                   |                  |
-               +----+              +----+
-               |    |              |    |
-               |Spine1             |Spine2   Tier 2
-               |    |              |    |
-               +----+--+         +-+----+
+               +------+             +------+
+               |      |             |      |
+               |Spine1|             |Spine2|   Tier 2
+               |      |             |      |
+               +------+           +-+------+
                  |      \       /     |
-                         - + - -
+                 |       - + - -      |
                  |      /       \     |
               +-----+- +          -+-----+
               |Tor1 |              |Tor2 |   Tier 3
               +-----+              +-----+
                | | |                | | |
-        <- 3 Servers ->     <- 10 Servers ->
-
-
+          <- 3 Servers ->     <- 10 Servers ->
 
 
                     Figure 4: Clos Data Center Topology
 
 
 
-Litkowski, et al.         Expires 12 April 2026                 [Page 7]
+
+
+Litkowski, et al.         Expires 16 April 2026                 [Page 7]
 
 Internet-Draft        BGP Link bandwidth use cases          October 2025
 
@@ -445,7 +445,7 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
 
 
 
-Litkowski, et al.         Expires 12 April 2026                 [Page 8]
+Litkowski, et al.         Expires 16 April 2026                 [Page 8]
 
 Internet-Draft        BGP Link bandwidth use cases          October 2025
 
@@ -501,43 +501,42 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
 
 
 
-Litkowski, et al.         Expires 12 April 2026                 [Page 9]
+Litkowski, et al.         Expires 16 April 2026                 [Page 9]
 
 Internet-Draft        BGP Link bandwidth use cases          October 2025
 
 
-                 WAN
-           / /         \ \
-   Failed X |           | |
-          | |           | |
-    +-----------+  +-----------+
-    |Agg routers|  |Agg routers|   |
-    +-----------+  +-----------+   |
-          |  \        |  |         | WAN prefixes w/ BGP LB
-          | +-\------/   X Failed  |
-          | |   \_____   |         ↓
-        +---+          +---+
-        |T1s|      ___ |T1s|
-        +---+     /    +---+
-        /| | |   /     /||
-       | | | |  /    /  ||
-       | | | \_____/_  /  \
-       | | \____ /  \|    \
-       |  \/     /\   |\    \
-       |  / |   /  \  |  \   \
-       | /  |  /    \ |    \  \
-    +-----+-----+    +-----+------+
-    | T2s | T2s |    | T2s |  T2s |
-    +-----+-----+    +-----+------+
-      |      |          |     |
-       \    /            \   /
-       +-----+         +-----+
-       | T3s |         | T3s |
-       +-----+         +-----+
+                      WAN
+         / /                    \ \
+ Failed X |                     | |
+        | |                     | |
+  +-----------+              +-----------+
+  |Agg routers|              |Agg routers|   |
+  +-----------+              +-----------+   |
+        |  \                    |  |         | WAN prefixes w/ BGP LB
+        | +-\------------------/   X Failed  |
+        | |  \                     |         |
+        | |   \_________________   |         ↓
+    +-------+                   \+-------+
+    |  T1s  |                    |  T1s  |
+    +-------+                    +-------+
+        |   \ ____________________/ |
+        |   /\                      |
+        |  /  \___________________  |
+        | /                       \ |
+        |/                         \|
+  +-----+-----+               +-----+------+
+  | T2s | T2s |               | T2s |  T2s | each T2 connects to all T1s
+  +-----+-----+               +-----+------+
+    |      |                      |     |
+     \    /                       \    /
+     +-----+                     +-----+
+     | T3s |                     | T3s |
+     +-----+                     +-----+
 
 
 
-     Figure 6: Data center external connectivity and internal failures
+   Figure 6: Data center external connectivity and internal failures
 
 4.  Mechanisms to adjust BGP link bandwidth and path weights
 
@@ -554,15 +553,15 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
    the actual bandwidth of interface used by the session.  The setting
    of the link bandwidth value based on interface bandwidth MAY be
    activated through a configuration knob and MAY be done for all
+   prefixes or a subset of prefixes learned over the BGP session.  Upon
 
 
 
-Litkowski, et al.         Expires 12 April 2026                [Page 10]
+Litkowski, et al.         Expires 16 April 2026                [Page 10]
 
 Internet-Draft        BGP Link bandwidth use cases          October 2025
 
 
-   prefixes or a subset of prefixes learned over the BGP session.  Upon
    interface bandwidth change, BGP should update the link bandwidth
    value for the affected prefixes and adjust the weights accordingly.
 
@@ -605,25 +604,19 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
    set to the local link bandwidth and if local link bandwidth is not
    available, it is set to zero.  [NOTE: IS THAT TRUE IN OUR CASE ?]
 
-
-
-
-
-
-
-
-
-Litkowski, et al.         Expires 12 April 2026                [Page 11]
-
-Internet-Draft        BGP Link bandwidth use cases          October 2025
-
-
    [I-D.ietf-idr-link-bandwidth] mandates all BGP paths of a prefix and
    being part of the multipath to have BGP LB extended community with a
    non-zero value to perform weighted load-balancing.  Otherwise ECMP is
    done.  This document updates this behavior as follows.  If all of
    these conditions are met, weighted load-balancing can be done
    otherwise ECMP MUST be done:
+
+
+
+Litkowski, et al.         Expires 16 April 2026                [Page 11]
+
+Internet-Draft        BGP Link bandwidth use cases          October 2025
+
 
    *  all BGP paths of a prefix MUST have a non-zero contributing
       bandwidth.
@@ -632,49 +625,7 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
       contributing bandwidth based on the same source (e.g.: all paths
       are using contributing bandwidth from the same function).
 
-4.3.  Path weight computation
-
-   To perform weighted load-balancing, a device, enabled for BGP
-   multipath, needs to associate the contributing link bandwidth of each
-   path to a weight value.  Link bandwidth values must be normalized to
-   fit within the range of weight values supported by the
-   implementation.
-
-   Considering two paths with a difference of link bandwidth being small
-   compared to the absolute bandwidth value (e.g.: {path1, LB=1500},
-   {path2, LB=1600}), it may be desirable that an implementation should
-   take care of keeping weighted load-balancing in such a case.  Some
-   rounding during normalization could have lead to ECMP, as an example:
-
-   *  Minimum path BW=1500
-
-   *  Weight(path1)=1500/1500=1
-
-   *  Weight(path2)=1600/1500=1.0667 (rounded to 1)
-
-   Considering another case where a prefix has three paths with the
-   following link bandwidth values:
-
-   *  {path1, LB=1500}
-
-   *  {path2, LB=1600}
-
-   *  {path3, LB=9000}
-
-   TBD...  [NOTE: CASE OF USAGE OF HIGH NUMBER OF BUCKETS IS NOT CLEAR,
-   IS THERE REALLY AN HW RESOURCE ISSUE ? Don't we consume one ECMP
-   group and 3 members for this case irrespectively of number of buckets
-   ? If we could exhaust HW resources, this becomes a security
-   consideration to be mentioned.]
-
-
-
-Litkowski, et al.         Expires 12 April 2026                [Page 12]
-
-Internet-Draft        BGP Link bandwidth use cases          October 2025
-
-
-4.4.  Cumulating link bandwidth
+4.3.  Cumulating link bandwidth
 
    Cumulation of link bandwidth is the action of performing the sum of
    the bandwidth associated to each BGP path of a prefix (being part of
@@ -702,13 +653,14 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
    [RFC8277] and EVPN [RFC7432].
 
    In topologies and implementation where there is an option to
-   advertise all multipaths eligible paths to eBGP peers (i.e. 'ecmp'
-   form of additional-path advertisement is enabled), cumulated link
-   bandwidth advertisement may not be required or may be redundant since
-   the receiving BGP speaker receives the link bandwidth extended
-   community values with all eligible paths, so the aggregate link
-   bandwidth is effectively received by the downstream eBGP speaker and
-   can be used in the local computation to affect the forwarding
+   advertise all multipaths eligible paths ([RFC7911]) to BGP peers
+   (i.e. 'ecmp' form of additional-path advertisement is enabled), when
+   next-hop is changed during advertisement of these multiple paths,
+   cumulated link bandwidth advertisement may not be required or may be
+   redundant since the receiving BGP speaker receives the link bandwidth
+   extended community values with all eligible paths, so the aggregate
+   link bandwidth is effectively received by the downstream BGP speaker
+   and can be used in the local computation to affect the forwarding
    behaviour.  This assumes the additional paths are advertised with
    next-hop self.  [NOTE: is this statement true ? I'm not sure we
    should advertise multiple paths with same nexthop...]
@@ -717,15 +669,7 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
 
 
 
-
-
-
-
-
-
-
-
-Litkowski, et al.         Expires 12 April 2026                [Page 13]
+Litkowski, et al.         Expires 16 April 2026                [Page 12]
 
 Internet-Draft        BGP Link bandwidth use cases          October 2025
 
@@ -767,10 +711,10 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
 
    Viral Patel did substantial work on an implementation along with the
    first author.  The authors would like to thank Acee Lindem, Jakob
-   Heitz, Swadesh Agrawal for their help in reviewing the draft and
-   valuable suggestions.  The authors would like to thank Shyam
-   Sethuram, Sameer Gulrajani, Nitin Kumar, Keyur Patel and Juan Alcaide
-   for discussions related to the draft.
+   Heitz, Swadesh Agrawal, Serge Krier for their help in reviewing the
+   draft and valuable suggestions.  The authors would like to thank
+   Shyam Sethuram, Sameer Gulrajani, Nitin Kumar, Keyur Patel and Juan
+   Alcaide for discussions related to the draft.
 
 8.  References
 
@@ -781,7 +725,7 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
 
 
 
-Litkowski, et al.         Expires 12 April 2026                [Page 14]
+Litkowski, et al.         Expires 16 April 2026                [Page 13]
 
 Internet-Draft        BGP Link bandwidth use cases          October 2025
 
@@ -819,25 +763,25 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
               Ethernet VPN", RFC 7432, DOI 10.17487/RFC7432, February
               2015, <https://www.rfc-editor.org/info/rfc7432>.
 
+   [RFC7911]  Walton, D., Retana, A., Chen, E., and J. Scudder,
+              "Advertisement of Multiple Paths in BGP", RFC 7911,
+              DOI 10.17487/RFC7911, July 2016,
+              <https://www.rfc-editor.org/info/rfc7911>.
+
    [RFC8277]  Rosen, E., "Using BGP to Bind MPLS Labels to Address
               Prefixes", RFC 8277, DOI 10.17487/RFC8277, October 2017,
               <https://www.rfc-editor.org/info/rfc8277>.
 
 Authors' Addresses
 
-   Stephane Litkowski
+   Stephane Litkowski (editor)
    Cisco
    Email: slitkows@cisco.com
 
 
 
 
-
-
-
-
-
-Litkowski, et al.         Expires 12 April 2026                [Page 15]
+Litkowski, et al.         Expires 16 April 2026                [Page 14]
 
 Internet-Draft        BGP Link bandwidth use cases          October 2025
 
@@ -893,4 +837,4 @@ Internet-Draft        BGP Link bandwidth use cases          October 2025
 
 
 
-Litkowski, et al.         Expires 12 April 2026                [Page 16]
+Litkowski, et al.         Expires 16 April 2026                [Page 15]
