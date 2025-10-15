@@ -60,7 +60,7 @@ surname="Litkowski" role="editor">
 
 <author fullname="Satya Ranjan Mohanty" initials="S R."
 
-surname="Mohanty">
+surname="Mohanty" role="editor">
 
 <organization>Zscaler</organization>
 
@@ -575,8 +575,8 @@ Failed X |                     | |
    </t>
 
    <t>
-   <xref target="I-D.ietf-idr-link-bandwidth"/> mandates all BGP paths of a prefix and being part of the multipath to have BGP LB extended community with a non-zero value to perform weighted load-balancing. Otherwise ECMP is done. 
-   This document updates this behavior as follows. If all of these conditions are met, weighted load-balancing can be done otherwise ECMP MUST be done:
+   <xref target="I-D.ietf-idr-link-bandwidth"/> mandates all BGP paths of a prefix and being part of the multipath to have BGP LB extended community with a non-zero value to perform weighted load-balancing. Otherwise the behavior is determined by local policy.
+   This document updates this behavior as follows. If all of these conditions are met, weighted load-balancing can be done otherwise behavior is determined by local policy:
    <list style="symbols">
    <t>all BGP paths of a prefix MUST have a non-zero contributing bandwidth.</t>
    <t>for consistency reason, all BGP paths of a prefix MUST use a contributing bandwidth based on the same source (e.g.: all paths are using contributing bandwidth from the same function).</t>
@@ -595,8 +595,34 @@ Failed X |                     | |
    This behavior may be modified by a local configuration, so cumulation can be done only based on local link bandwidth for instance.
    </t>
    <t>
-   [NOTE: WHAT HAPPENS IF SOME PATH OF THE MULTIPATH HAVE NO BW, DO WE CUMULATE CONSIDERING 0 BW FOR THESE PATHS ? ]
+   When performing cumulation, if one of the paths has no bandwidth information on which the cumulation is based (e.g. contributing bandwidth or local link bandwidth), its bandwidth is considered as zero. 
    </t>
+   <figure>
+   <artwork>
+   P/m
+      Path1:
+        NH=R1, Link-BW extended-community: 1000Mbps, 
+        local-link-bandwidth: 2000Mbps, contributing-bandwidth: 2000
+        best, multipath
+
+      Path2:
+        NH=R2, Link-BW extended-community: 2000Mbps, 
+        local-link-bandwidth: 2000Mbps, contributing-bandwidth: 4000
+        multipath
+
+      Path3:
+        NH=R3, Link-BW extended-community: 3000Mbps, 
+        multipath
+   </artwork>
+   </figure>
+   <t>
+   Considering the prefix P/m and BGP paths described above and that P/m must be advertised to an eBGP neighbor R4 with cumulation of link bandwidth:
+   </t>
+   <ul>
+      <li>if cumulation is configured to be based on remote bandwidth, P/m will be advertised with a BGP link bandwidth extended community with a value of 6000 Mbps</li>
+      <li>if cumulation is configured to be based on local link bandwidth, P/m will be advertised with a BGP link bandwidth extended community with a value of 4000 Mbps. Path3 does not have a local link bandwidth so its local link bandwidth is considered as zero.</li>
+      <li>if cumulation is configured to be based on contributing bandwidth, P/m will be advertised with a BGP link bandwidth extended community with a value of 6000. Path3 does not have a contributing bandwidth so its is considered as zero.</li>
+   </ul>
    </section>
 
 </section>
@@ -610,7 +636,7 @@ Some of the use cases present earlier are applicable to many address families su
 
 <t>
 In topologies and implementation where there is an option to advertise all multipaths eligible paths (<xref target="RFC7911"/>) to BGP peers (i.e. 'ecmp' form of additional-path advertisement is enabled), when next-hop is changed during advertisement of these multiple paths, cumulated link bandwidth advertisement may not be required or may be redundant since the receiving BGP speaker receives the link bandwidth extended community values with all eligible paths, so the aggregate link bandwidth is effectively received by the downstream BGP speaker and can be used in the local computation to affect the forwarding behaviour. This assumes the additional paths are advertised with next-hop self.
-[NOTE: is this statement true ? I'm not sure we should advertise multiple paths with same nexthop...]</t>
+</t>
 
 <t>
 Propagation of the BGP link bandwidth, taking into account local link bandwidth and with cumulation happening at multiple stages (e.g.: at every tier of a DC) has the benefit of providing the end-to-end view of the bandwidth available through the path. However, it has the drawback of creating additional churn within the BGP control plane. 
