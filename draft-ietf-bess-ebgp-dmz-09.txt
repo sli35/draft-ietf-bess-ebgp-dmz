@@ -5,7 +5,7 @@
 BESS WorkGroup                                         S. Litkowski, Ed.
 Internet-Draft                                                     Cisco
 Intended status: Standards Track                       S R. Mohanty, Ed.
-Expires: 28 August 2025                                          Zscaler
+Expires: 28 August 2026                                          Zscaler
                                                                A. Vayner
                                                                   Nvidia
                                                               A. Gattani
@@ -15,7 +15,7 @@ Expires: 28 August 2025                                          Zscaler
                                                                   Nvidia
                                                                   R. Das
                                                                      HPE
-                                                        24 February 2025
+                                                        24 February 2026
 
 
             BGP link bandwidth extended community use cases
@@ -46,21 +46,21 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 28 August 2025.
+   This Internet-Draft will expire on 28 August 2026.
 
 
 
 
 
 
-Litkowski, et al.        Expires 28 August 2025                 [Page 1]
+Litkowski, et al.        Expires 28 August 2026                 [Page 1]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
 Copyright Notice
 
-   Copyright (c) 2025 IETF Trust and the persons identified as the
+   Copyright (c) 2026 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Litkowski, et al.        Expires 28 August 2025                 [Page 2]
+Litkowski, et al.        Expires 28 August 2026                 [Page 2]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
      P/m -- R1-- (20) -- |
@@ -165,9 +165,9 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                 [Page 3]
+Litkowski, et al.        Expires 28 August 2026                 [Page 3]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
    R4 may decide to consider only the BGP link bandwidth attribute when
@@ -221,9 +221,9 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                 [Page 4]
+Litkowski, et al.        Expires 28 August 2026                 [Page 4]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
                      +------------------------------------+
@@ -277,9 +277,9 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                 [Page 5]
+Litkowski, et al.        Expires 28 August 2026                 [Page 5]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
                         +------+  +------+
@@ -333,9 +333,9 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                 [Page 6]
+Litkowski, et al.        Expires 28 August 2026                 [Page 6]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
    *  AS2 will aggregate link bandwidth values from AS6 and AS4 and will
@@ -389,9 +389,9 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                 [Page 7]
+Litkowski, et al.        Expires 28 August 2026                 [Page 7]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
 3.3.  External connectivity and top-down LB extended community
@@ -445,9 +445,9 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                 [Page 8]
+Litkowski, et al.        Expires 28 August 2026                 [Page 8]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
                      +-----------+
@@ -501,9 +501,9 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                 [Page 9]
+Litkowski, et al.        Expires 28 August 2026                 [Page 9]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
                       WAN
@@ -557,9 +557,9 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                [Page 10]
+Litkowski, et al.        Expires 28 August 2026                [Page 10]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
    interface bandwidth change, BGP should update the link bandwidth
@@ -613,9 +613,9 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                [Page 11]
+Litkowski, et al.        Expires 28 August 2026                [Page 11]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
    [I-D.ietf-idr-link-bandwidth] mandates all BGP paths of a prefix and
@@ -669,9 +669,9 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                [Page 12]
+Litkowski, et al.        Expires 28 August 2026                [Page 12]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
       P/m
@@ -725,9 +725,9 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                [Page 13]
+Litkowski, et al.        Expires 28 August 2026                [Page 13]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
    In topologies and implementation where there is an option to
@@ -781,9 +781,9 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                [Page 14]
+Litkowski, et al.        Expires 28 August 2026                [Page 14]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
 7.  Acknowledgements
@@ -837,9 +837,9 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                [Page 15]
+Litkowski, et al.        Expires 28 August 2026                [Page 15]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
    [RFC7911]  Walton, D., Retana, A., Chen, E., and J. Scudder,
@@ -893,9 +893,9 @@ Authors' Addresses
 
 
 
-Litkowski, et al.        Expires 28 August 2025                [Page 16]
+Litkowski, et al.        Expires 28 August 2026                [Page 16]
 
-Internet-Draft        BGP Link bandwidth use cases         February 2025
+Internet-Draft        BGP Link bandwidth use cases         February 2026
 
 
    Reshma Das
@@ -949,4 +949,4 @@ Internet-Draft        BGP Link bandwidth use cases         February 2025
 
 
 
-Litkowski, et al.        Expires 28 August 2025                [Page 17]
+Litkowski, et al.        Expires 28 August 2026                [Page 17]
